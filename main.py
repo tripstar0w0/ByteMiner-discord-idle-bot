@@ -17,7 +17,7 @@ FILE1 = "user_bag.json" #預計改SQL
 
 load_dotenv() #載入env
     
-#本體 | 權限待確認有無需要擴增
+# 本體 | 權限待確認有無需要擴增
 
 class Mybot(commands.Bot):
     def __init__(self):
@@ -32,9 +32,9 @@ class Mybot(commands.Bot):
         print("slash command synced")
 bot = Mybot()
 
-#註冊(未開工, 再想想)
+# 註冊(未開工, 再想想)
  
-#確認內容物slash command | 已完工:背包升級、鎬子升級 || 未完工:minerals ui美化
+# 確認內容物slash command | 已完工:背包升級、鎬子升級 || 未完工:minerals ui美化
 
 @bot.tree.command(name = "account_info", description="confirm account status")
 async def account(interaction : discord.Interaction):
@@ -50,9 +50,9 @@ async def account(interaction : discord.Interaction):
     embed = discord.Embed(title = "Now you have:", description = msg)
     await interaction.response.send_message(embed=embed, ephemeral=True)
         
-#收取slash command | 未達成目標:各式礦物獲取機率(random)、背包容量上限限制、提升基礎機率 || 已達成:增加、依時間獲取
+# 收取slash command | 已達成:增加、依時間獲取、各式礦物獲取機率(random)、背包容量上限限制、提升基礎機率
 
-@bot.tree.command(name = "claim_orbs", description="claim all the orbs you had collected")
+@bot.tree.command(name = "claim_minerals", description="claim all the orbs you had collected")
 async def claim(interaction : discord.Interaction):
     user_id = str(interaction.user.id)
     data = db.load_user_bag()
@@ -82,10 +82,10 @@ async def claim(interaction : discord.Interaction):
 
     await interaction.response.send_message(embed=embed)
 
-#鎬子升級slash command | 已完工：升級、一次提升多級|| 未完工：升級曲線(待合理化)、最大化可升級數量
+# 鎬子升級slash command | 已完工：升級、一次提升多級、升級曲線、最大化可升級數量
 
 @bot.tree.command(name = "pickaxe_upgrade", description="upgrade your pickaxe")
-@app_commands.describe(level = "要提升的等級")
+@app_commands.describe(level = "要提升的等級(輸入0表示最大化可提升等級)")
 async def pickaxe_upgrade(interaction : discord.Interaction, level : int):
     user_id = str(interaction.user.id)
     data = db.load_user_bag()
@@ -106,10 +106,10 @@ async def pickaxe_upgrade(interaction : discord.Interaction, level : int):
 
 
 
-#背包容量slash command | 已完工：升級、一次提升多級 || 未完工：升級曲線(待合理化)、最大化可升級數量
+# 背包升級slash command | 已完工：升級、一次提升多級、升級曲線、最大化可升級數量
 
 @bot.tree.command(name = "backpack_upgrade", description="upgrade your backpack")
-@app_commands.describe(level = "要提升的等級")
+@app_commands.describe(level = "要提升的等級(輸入0表示最大化可提升等級)")
 async def backpack_upgrade(interaction : discord.Interaction, level : int):
     user_id = str(interaction.user.id)
     data = db.load_user_bag()
@@ -129,7 +129,7 @@ async def backpack_upgrade(interaction : discord.Interaction, level : int):
     else:
         await interaction.response.send_message(f"You don't have enough orbs! You still need `{need}` orbs!", ephemeral=True)
 
-#出售slash command | 礦物價值待訂
+#出售slash command 
 
 @bot.tree.command(name = "sell", description="sell your minerals")
 async def sell(interaction : discord.Interaction):
@@ -143,7 +143,7 @@ async def sell(interaction : discord.Interaction):
     await interaction.response.send_message(f"Sell successfully~ Now you have {user['orbs']} orbs!", ephemeral=True)
 
 
-#重生slash command(未開工, 極度後期，有空再說)
+# 重生slash command(未開工, 極度後期，有空再說)
 
 @bot.tree.command(name = "rebirth", description="use resource to rebirth")
 async def rebirth(interaction : discord.Interaction):
